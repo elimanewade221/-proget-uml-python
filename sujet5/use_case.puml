@@ -1,0 +1,37 @@
+@startuml Cas_utilisation_Sujet5
+title Sujet 5 — Cas d'utilisation : Gestion des Masters
+
+left to right direction
+skinparam actorStyle awesome
+skinparam backgroundColor #FAFAFA
+
+actor "Responsable\nPédagogique" as RP
+actor "Professeur" as PROF
+actor "Maître de\nConférences" as MDC
+
+rectangle "Système de gestion des Masters" {
+    usecase "Créer un Master" as UC1
+    usecase "Nommer un directeur\nde Master" as UC2
+    usecase "Créer un cours" as UC3
+    usecase "Affecter un cours\nobligatoire à un Master" as UC4
+    usecase "Affecter un cours\noptionnel à un Master" as UC5
+    usecase "Diriger un laboratoire" as UC6
+    usecase "Consulter le programme\nd'un Master" as UC7
+    usecase "Lister les cours\nmulti-masters" as UC8
+
+    UC1 ..> UC2 : <<include>>
+    UC4 ..> UC3 : <<include>>
+    UC5 ..> UC3 : <<include>>
+}
+
+RP --> UC1
+RP --> UC3
+RP --> UC4
+RP --> UC5
+RP --> UC7
+RP --> UC8
+PROF --> UC6
+PROF --> UC2
+MDC --> UC2
+
+@enduml

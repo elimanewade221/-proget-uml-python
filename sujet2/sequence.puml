@@ -1,0 +1,71 @@
+@startuml Sequence_Sujet2_Inscription_Examen
+title Sujet 2 — Séquence 1 : Inscription d'un élève à l'examen
+
+actor Directeur
+participant ":AutoEcole" as AE
+participant ":Eleve" as E
+participant ":Examen" as EX
+participant ":ResultatExamen" as RE
+
+Directeur -> AE : eleves_eligible_examen()
+activate AE
+loop pour chaque élève
+    AE -> E : peut_passer_examen()
+    activate E
+    E --> AE : True / False
+    deactivate E
+end
+AE --> Directeur : [eleves_eligibles]
+deactivate AE
+
+Directeur -> EX ** : new Examen(id=1, date=2025-02-15)
+
+Directeur -> EX : inscrire_eleve(eleve, nb_fautes=4)
+activate EX
+EX -> E : peut_passer_examen()
+activate E
+E --> EX : True
+deactivate E
+EX -> RE ** : new ResultatExamen(eleve, examen, nb_fautes=4)
+EX -> E : ajouter_resultat_examen(resultat)
+activate E
+E --> EX : ok
+deactivate E
+EX --> Directeur : resultat_examen
+deactivate EX
+
+@enduml
+
+@startuml Sequence_Sujet2_Seance_Code
+title Sujet 2 — Séquence 2 : Déroulement d'une séance de code
+
+actor Directeur
+actor Eleve
+participant ":AutoEcole" as AE
+participant ":Seance" as S
+participant ":ParticipationSeance" as PS
+participant ":CDROM" as CD
+participant ":Serie" as SR
+
+Directeur -> CD : get_serie(5)
+activate CD
+CD --> Directeur : serie5
+deactivate CD
+
+Directeur -> AE : creer_seance(id, date, heure, serie5)
+activate AE
+AE -> S ** : new Seance(id, date, heure, serie5)
+AE --> Directeur : seance
+deactivate AE
+
+Eleve -> AE : (assiste à la séance)
+note right : L'élève répond aux 40 questions
+
+Directeur -> AE : enregistrer_participation(eleve, seance, nb_fautes=3)
+activate AE
+AE -> PS ** : new ParticipationSeance(eleve, seance, 3)
+AE -> Eleve : ajouter_participation(participation)
+AE --> Directeur : participation enregistrée
+deactivate AE
+
+@enduml

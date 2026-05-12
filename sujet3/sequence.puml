@@ -1,0 +1,61 @@
+@startuml Sequence_Sujet3_Publication_Article
+title Sujet 3 — Séquence 1 : Publier un article dans un numéro
+
+actor "Rédacteur en chef" as REC
+participant ":Numero" as N
+participant ":Article" as A
+participant ":Revue" as R
+
+REC -> A ** : new Article(titre, contenu)
+REC -> A : ajouter_auteur(auteur)
+activate A
+A --> REC : ok
+deactivate A
+
+REC -> N : ajouter_article(article)
+activate N
+N -> R : numeros
+activate R
+R --> N : [liste des numéros existants]
+deactivate R
+
+loop vérification pour chaque numéro existant
+    N -> N : article déjà dans un autre numéro\nde cette revue ?
+    N --> N : non → ok
+end
+
+N -> A : _ajouter_numero(this)
+activate A
+A --> N : ok
+deactivate A
+N --> REC : article publié
+deactivate N
+
+@enduml
+
+@startuml Sequence_Sujet3_Requete_Articles
+title Sujet 3 — Séquence 2 : Consulter les articles parus dans plusieurs revues
+
+actor Lecteur
+participant ":SystemeRevues" as SR
+participant ":Article" as A
+
+Lecteur -> SR : articles_dans_plusieurs_revues()
+activate SR
+loop pour chaque article
+    SR -> A : nb_revues_differentes()
+    activate A
+    A --> SR : n
+    deactivate A
+    SR -> SR : si n >= 2 → inclure
+end
+SR --> Lecteur : [art2, art3, ...]
+deactivate SR
+
+Lecteur -> SR : auteurs_du_numero(revue_histoire, 3, 2010)
+activate SR
+SR -> SR : trouver le numéro 3 de 2010
+SR --> Lecteur : [auteur1, auteur2, ...]
+deactivate SR
+
+@enduml

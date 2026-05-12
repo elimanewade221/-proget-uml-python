@@ -1,0 +1,37 @@
+@startuml Cas_utilisation_Sujet3
+title Sujet 3 — Cas d'utilisation : Gestion des revues
+
+left to right direction
+skinparam actorStyle awesome
+skinparam backgroundColor #FAFAFA
+
+actor "Rédacteur en chef" as REC
+actor "Auteur" as AUT
+actor "Lecteur" as LEC
+
+rectangle "Système de gestion des revues" {
+    usecase "Créer une revue" as UC1
+    usecase "Nommer un rédacteur\nen chef" as UC2
+    usecase "Engager un auteur" as UC3
+    usecase "Créer un numéro" as UC4
+    usecase "Soumettre un article" as UC5
+    usecase "Publier un article\ndans un numéro" as UC6
+    usecase "Consulter les articles\nen multi-revues" as UC7
+    usecase "Consulter les auteurs\nd'un numéro" as UC8
+    usecase "Compter les numéros\npar année" as UC9
+
+    UC2 ..> UC3 : <<include>>
+    UC6 ..> UC5 : <<include>>
+}
+
+REC --> UC1
+REC --> UC2
+REC --> UC3
+REC --> UC4
+REC --> UC6
+AUT --> UC5
+LEC --> UC7
+LEC --> UC8
+LEC --> UC9
+
+@enduml

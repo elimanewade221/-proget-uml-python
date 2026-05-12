@@ -1,0 +1,93 @@
+@startuml Diagramme_de_classes_Sujet1
+title Sujet 1 — Gestion des projets étudiants
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FAFAFA
+skinparam class {
+    BackgroundColor #E8F4FD
+    BorderColor #2196F3
+    HeaderBackgroundColor #2196F3
+    HeaderFontColor white
+}
+
+class Formation {
+    - id_formation : int
+    - nom : str
+    - promotion : str
+    + id_formation : int <<property>>
+    + nom : str <<property>>
+    + promotion : str <<property>>
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Etudiant {
+    - id_etudiant : int
+    - nom : str
+    - prenom : str
+    - formation : Formation
+    + id_etudiant : int <<property>>
+    + nom : str <<property>>
+    + prenom : str <<property>>
+    + formation : Formation <<property>>
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Projet {
+    - id_projet : int
+    - matiere : str
+    - sujet : str
+    - date_remise_prevue : date
+    + id_projet : int <<property>>
+    + matiere : str <<property>>
+    + sujet : str <<property>>
+    + date_remise_prevue : date <<property>>
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Binome {
+    - id_relatif : int
+    - projet : Projet
+    - etudiant1 : Etudiant
+    - etudiant2 : Etudiant
+    - date_remise_effective : date
+    - note_rapport : float
+    - note_soutenance1 : float
+    - note_soutenance2 : float
+    + {static} PENALITE_PAR_JOUR : float = 0.5
+    + date_remise_effective : date <<property>>
+    + note_rapport : float <<property>>
+    + note_soutenance1 : float <<property>>
+    + note_soutenance2 : float <<property>>
+    # _calculer_penalite() : float
+    + calculer_note_finale(etudiant : Etudiant) : float
+    + __str__() : str
+    + __repr__() : str
+}
+
+class GestionProjets {
+    - formations : list[Formation]
+    - etudiants : list[Etudiant]
+    - projets : list[Projet]
+    - binomes : list[Binome]
+    + ajouter_formation(f : Formation)
+    + ajouter_etudiant(e : Etudiant)
+    + ajouter_projet(p : Projet)
+    + ajouter_binome(b : Binome)
+    + lister_etudiants_par_formation(f : Formation) : list[Etudiant]
+    + lister_binomes_par_projet(p : Projet) : list[Binome]
+    + afficher_notes_projet(p : Projet)
+    + __str__() : str
+}
+
+Etudiant "N" --> "1" Formation : appartient à
+Binome "1..N" --> "1" Projet : réalise
+Binome "1" --> "1..2" Etudiant : composé de
+GestionProjets "1" o-- "0..*" Formation : gère
+GestionProjets "1" o-- "0..*" Etudiant : gère
+GestionProjets "1" o-- "0..*" Projet : gère
+GestionProjets "1" o-- "0..*" Binome : gère
+
+@enduml

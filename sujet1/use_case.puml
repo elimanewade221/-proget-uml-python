@@ -1,0 +1,41 @@
+@startuml Cas_utilisation_Sujet1
+title Sujet 1 — Cas d'utilisation : Gestion des projets étudiants
+
+left to right direction
+skinparam actorStyle awesome
+skinparam backgroundColor #FAFAFA
+
+actor "Enseignant" as ENS
+actor "Étudiant" as ETU
+
+rectangle "Système de gestion des projets" {
+    usecase "Créer une formation" as UC1
+    usecase "Inscrire un étudiant" as UC2
+    usecase "Créer un projet" as UC3
+    usecase "Constituer un binôme" as UC4
+    usecase "Saisir la date de remise\neffective" as UC5
+    usecase "Saisir la note de rapport" as UC6
+    usecase "Saisir la note de soutenance" as UC7
+    usecase "Calculer la note finale" as UC8
+    usecase "Consulter les notes\ndu projet" as UC9
+    usecase "Lister les étudiants\npar formation" as UC10
+    usecase "Calculer la pénalité\nde retard" as UC11
+
+    UC8 ..> UC11 : <<include>>
+    UC8 ..> UC6 : <<include>>
+    UC8 ..> UC7 : <<include>>
+    UC5 ..> UC11 : <<extend>>
+}
+
+ENS --> UC1
+ENS --> UC2
+ENS --> UC3
+ENS --> UC4
+ENS --> UC5
+ENS --> UC6
+ENS --> UC7
+ENS --> UC9
+ENS --> UC10
+UC8 <-- ENS
+
+@enduml

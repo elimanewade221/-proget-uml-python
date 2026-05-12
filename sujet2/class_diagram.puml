@@ -1,0 +1,131 @@
+@startuml Diagramme_de_classes_Sujet2
+title Sujet 2 — Auto-école : Gestion des examens théoriques
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FAFAFA
+skinparam class {
+    BackgroundColor #E8F5E9
+    BorderColor #4CAF50
+    HeaderBackgroundColor #4CAF50
+    HeaderFontColor white
+}
+
+class Eleve {
+    - id_eleve : int
+    - nom : str
+    - prenom : str
+    - adresse : str
+    - date_naissance : date
+    - participations : list[ParticipationSeance]
+    - examens : list[ResultatExamen]
+    + peut_passer_examen() : bool
+    + a_echoue_examen() : bool
+    + __str__() : str
+    + __repr__() : str
+}
+
+class CDROM {
+    - id_cdrom : int
+    - editeur : str
+    - series : list[Serie]
+    + ajouter_serie(s : Serie)
+    + get_serie(numero : int) : Serie
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Serie {
+    - numero : int
+    - cd_rom : CDROM
+    - questions_serie : list[QuestionSerie]
+    + {static} NB_QUESTIONS : int = 40
+    + ajouter_question(q : Question, ordre : int)
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Question {
+    - intitule : str
+    - reponse : str
+    - difficulte : int
+    - theme : str
+    + __str__() : str
+    + __repr__() : str
+}
+
+class QuestionSerie {
+    - question : Question
+    - numero_ordre : int
+    + question : Question <<property>>
+    + numero_ordre : int <<property>>
+}
+
+class Seance {
+    - id_seance : int
+    - date_seance : date
+    - heure : time
+    - serie : Serie
+    + date_heure : datetime <<property>>
+    + __str__() : str
+    + __repr__() : str
+}
+
+class ParticipationSeance {
+    - eleve : Eleve
+    - seance : Seance
+    - nb_fautes : int
+    + nb_fautes : int <<property>>
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Examen {
+    - id_examen : int
+    - date_examen : date
+    - resultats : list[ResultatExamen]
+    + {static} MAX_ELEVES : int = 8
+    + inscrire_eleve(e : Eleve, fautes : int) : ResultatExamen
+    + __str__() : str
+    + __repr__() : str
+}
+
+class ResultatExamen {
+    - eleve : Eleve
+    - examen : Examen
+    - nb_fautes : int
+    + {static} SEUIL_REUSSITE : int = 5
+    + recu : bool <<property>>
+    + __str__() : str
+    + __repr__() : str
+}
+
+class AutoEcole {
+    - nom : str
+    - eleves : list[Eleve]
+    - cdroms : list[CDROM]
+    - seances : list[Seance]
+    - examens : list[Examen]
+    + inscrire_eleve(e : Eleve)
+    + enregistrer_participation(e, s, f) : ParticipationSeance
+    + eleves_eligible_examen() : list[Eleve]
+    + eleves_ayant_echoue() : list[Eleve]
+    + nb_moyen_fautes_serie(cd, num) : float
+    + __str__() : str
+}
+
+CDROM "1" *-- "6" Serie : contient
+Serie "1" *-- "1..*" QuestionSerie : contient
+QuestionSerie "1..*" --> "1" Question : réfère à
+Question "1" --> "0..*" QuestionSerie : apparaît dans
+
+Seance "N" --> "1" Serie : utilise
+ParticipationSeance "N" --> "1" Eleve : concerne
+ParticipationSeance "N" --> "1" Seance : lors de
+Examen "1" *-- "0..8" ResultatExamen : contient
+ResultatExamen "N" --> "1" Eleve : concerne
+AutoEcole "1" o-- "0..*" Eleve : gère
+AutoEcole "1" o-- "0..*" CDROM : possède
+AutoEcole "1" o-- "0..*" Seance : organise
+AutoEcole "1" o-- "0..*" Examen : organise
+
+@enduml

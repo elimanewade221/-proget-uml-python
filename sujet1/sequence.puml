@@ -1,0 +1,92 @@
+@startuml Sequence_Sujet1_Saisie_Notes
+title Sujet 1 — Séquence 1 : Saisir les notes et calculer la note finale
+
+actor Enseignant
+participant ":GestionProjets" as GP
+participant ":Binome" as B
+participant ":Etudiant" as E
+participant ":Projet" as P
+
+Enseignant -> GP : lister_binomes_par_projet(projet)
+activate GP
+GP -> P : id_projet
+activate P
+P --> GP : id_projet
+deactivate P
+GP --> Enseignant : [binome1, binome2, ...]
+deactivate GP
+
+Enseignant -> B : note_rapport = 14.0
+activate B
+B --> Enseignant : ok
+deactivate B
+
+Enseignant -> B : note_soutenance1 = 16.0
+activate B
+B --> Enseignant : ok
+deactivate B
+
+Enseignant -> B : note_soutenance2 = 13.0
+activate B
+B --> Enseignant : ok
+deactivate B
+
+Enseignant -> B : date_remise_effective = date(2025,3,17)
+activate B
+B --> Enseignant : ok
+deactivate B
+
+Enseignant -> B : calculer_note_finale(etudiant1)
+activate B
+B -> B : _calculer_penalite()
+activate B
+B -> P : date_remise_prevue
+activate P
+P --> B : date(2025,3,15)
+deactivate P
+B --> B : retard = 2 jours → penalite = 1.0 pt
+deactivate B
+B --> Enseignant : note_finale = max(0, (14+16)/2 - 1.0) = 14.0
+deactivate B
+
+@enduml
+
+@startuml Sequence_Sujet1_Constitution_Binome
+title Sujet 1 — Séquence 2 : Constituer un binôme pour un projet
+
+actor Enseignant
+participant ":GestionProjets" as GP
+participant ":Binome" as B
+participant ":Etudiant" as E1
+participant ":Etudiant" as E2
+participant ":Projet" as P
+
+Enseignant -> GP : ajouter_projet(projet)
+activate GP
+GP --> Enseignant : ok
+deactivate GP
+
+Enseignant -> GP : lister_etudiants_par_formation(formation)
+activate GP
+GP --> Enseignant : [e1, e2, e3, ...]
+deactivate GP
+
+Enseignant -> B ** : new Binome(id=1, projet, etudiant1, etudiant2)
+activate B
+B -> E1 : id_etudiant
+activate E1
+E1 --> B : 101
+deactivate E1
+B -> E2 : id_etudiant
+activate E2
+E2 --> B : 102
+deactivate E2
+B --> Enseignant : binome créé
+deactivate B
+
+Enseignant -> GP : ajouter_binome(binome)
+activate GP
+GP --> Enseignant : ok
+deactivate GP
+
+@enduml

@@ -1,0 +1,5 @@
+content.txt
+unpacked/
+*.docx
+__pycache__/
+*.pyc

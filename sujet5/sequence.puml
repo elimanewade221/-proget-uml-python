@@ -1,0 +1,67 @@
+@startuml Sequence_Sujet5_Creation_Master
+title Sujet 5 — Séquence 1 : Création d'un Master avec ses cours
+
+actor "Responsable Pédagogique" as RP
+participant ":SystemeMasters" as SM
+participant ":Master" as M
+participant ":Cours" as C
+participant ":InscriptionCours" as IC
+
+RP -> SM : ajouter_cours(cours_uml)
+activate SM
+SM --> RP : ok
+deactivate SM
+
+RP -> M ** : new Master("MIAGE-IF", directeur=prof1)
+
+RP -> M : ajouter_cours_obligatoire(cours_uml)
+activate M
+M -> IC ** : new InscriptionCours(cours_uml, this, obligatoire=True)
+M --> RP : ok
+deactivate M
+
+RP -> M : ajouter_cours_optionnel(cours_ia)
+activate M
+M -> IC ** : new InscriptionCours(cours_ia, this, obligatoire=False)
+M --> RP : ok
+deactivate M
+
+RP -> SM : ajouter_master(master)
+activate SM
+SM --> RP : ok
+deactivate SM
+
+@enduml
+
+@startuml Sequence_Sujet5_Consultation_Programme
+title Sujet 5 — Séquence 2 : Consulter le programme d'un Master
+
+actor "Responsable Pédagogique" as RP
+participant ":SystemeMasters" as SM
+participant ":Master" as M
+
+RP -> SM : afficher_programme_master(master_miage_if)
+activate SM
+SM -> M : cours_obligatoires
+activate M
+M --> SM : [uml, bdd, algo]
+deactivate M
+SM -> M : cours_optionnels
+activate M
+M --> SM : [ia, devweb]
+deactivate M
+SM --> RP : programme affiché
+deactivate SM
+
+RP -> SM : cours_dans_plusieurs_masters(cours_bdd)
+activate SM
+loop pour chaque master
+    SM -> M : tous_les_cours
+    activate M
+    M --> SM : liste des cours
+    deactivate M
+end
+SM --> RP : [MIAGE-IF, MIAGE-SITN, Master IA]
+deactivate SM
+
+@enduml

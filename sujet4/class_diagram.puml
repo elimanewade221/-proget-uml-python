@@ -1,0 +1,135 @@
+@startuml Diagramme_de_classes_Sujet4
+title Sujet 4 — Sécurité sociale : Patients, généralistes et spécialistes
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FAFAFA
+skinparam class {
+    BackgroundColor #FCE4EC
+    BorderColor #E91E63
+    HeaderBackgroundColor #E91E63
+    HeaderFontColor white
+}
+
+abstract class Personne {
+    - nom : str
+    - prenom : str
+    - date_naissance : date
+    + nom : str <<property>>
+    + prenom : str <<property>>
+    + date_naissance : date <<property>>
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Assure {
+    - numero_ss : str
+    - medecin_traitant : Generaliste [0..1]
+    + numero_ss : str <<property>>
+    + medecin_traitant : Generaliste <<property>>
+    + __repr__() : str
+}
+
+class Medecin {
+    - numero_rpps : str
+    - specialite : str
+    + numero_rpps : str <<property>>
+    + specialite : str <<property>>
+    + enregistrer_feuille_maladie(p, d) : FeuilleMaladie
+    + prescrire_medicaments(c, meds) : PrescriptionMedicament
+    + __repr__() : str
+}
+
+class MedecinAssure {
+    + __repr__() : str
+}
+
+class Generaliste {
+    + consulter(patient, date) : Consultation
+    + prescrire_consultation_specialiste(c, s) : PrescriptionSpecialiste
+    + __repr__() : str
+}
+
+class Specialiste {
+    + __repr__() : str
+}
+
+class Consultation {
+    - date_consultation : date
+    - patient : Assure
+    - generaliste : Generaliste
+    - prescriptions_specialiste : list
+    - prescriptions_medicaments : list
+    + __str__() : str
+    + __repr__() : str
+}
+
+class PrescriptionSpecialiste {
+    - consultation : Consultation
+    - specialiste : Specialiste
+    + __str__() : str
+    + __repr__() : str
+}
+
+class PrescriptionMedicament {
+    - consultation : Consultation
+    - medicaments : list[str]
+    + __str__() : str
+    + __repr__() : str
+}
+
+class FeuilleMaladie {
+    - patient : Assure
+    - medecin : Medecin
+    - date_feuille : date
+    - remboursements : list[Remboursement]
+    + ajouter_remboursement(r : Remboursement)
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Remboursement {
+    - feuille : FeuilleMaladie
+    - montant : float
+    - date_remb : date
+    + __str__() : str
+    + __repr__() : str
+}
+
+class OrganismeSecuriteSociale {
+    - nom : str
+    - assures : list[Assure]
+    - medecins : list[Medecin]
+    - feuilles : list[FeuilleMaladie]
+    + inscrire_assure(a : Assure)
+    + enregistrer_medecin(m : Medecin)
+    + enregistrer_medecin_traitant(a, g)
+    + enregistrer_feuille(f : FeuilleMaladie)
+    + effectuer_remboursement(f, m, d) : Remboursement
+    + __str__() : str
+}
+
+Personne <|-- Assure
+Personne <|-- Medecin
+Medecin <|-- MedecinAssure
+Assure <|-- MedecinAssure
+Medecin <|-- Generaliste
+Medecin <|-- Specialiste
+
+note "Un Généraliste ne peut\npas être Spécialiste\n(et vice-versa)" as N1
+N1 .. Generaliste
+N1 .. Specialiste
+
+Assure "0..*" --> "0..1" Generaliste : a pour médecin traitant
+Consultation "0..*" --> "1" Assure : concerne
+Consultation "0..*" --> "1" Generaliste : effectuée par
+PrescriptionSpecialiste "0..*" --> "1" Consultation : issue de
+PrescriptionSpecialiste "0..*" --> "1" Specialiste : vers
+PrescriptionMedicament "0..*" --> "1" Consultation : issue de
+FeuilleMaladie "0..*" --> "1" Assure : concerne
+FeuilleMaladie "0..*" --> "1" Medecin : établie par
+Remboursement "0..*" --> "1" FeuilleMaladie : rembourse
+OrganismeSecuriteSociale o-- "0..*" Assure
+OrganismeSecuriteSociale o-- "0..*" Medecin
+OrganismeSecuriteSociale o-- "0..*" FeuilleMaladie
+
+@enduml

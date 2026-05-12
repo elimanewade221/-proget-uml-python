@@ -1,0 +1,91 @@
+@startuml Diagramme_de_classes_Sujet3
+title Sujet 3 — Gestion des revues et articles
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FAFAFA
+skinparam class {
+    BackgroundColor #FFF3E0
+    BorderColor #FF9800
+    HeaderBackgroundColor #FF9800
+    HeaderFontColor white
+}
+
+class Auteur {
+    - carte_pro : str
+    - nom : str
+    - prenom : str
+    - revue_employeur : Revue
+    + carte_pro : str <<property>>
+    + nom : str <<property>>
+    + prenom : str <<property>>
+    + revue_employeur : Revue <<property>>
+    + __str__() : str
+    + __repr__() : str
+    + __eq__(other) : bool
+    + __hash__() : int
+}
+
+class Revue {
+    - nom : str
+    - redacteur_en_chef : Auteur
+    - auteurs : list[Auteur]
+    - numeros : list[Numero]
+    + nom : str <<property>>
+    + redacteur_en_chef : Auteur <<property>>
+    + engager_auteur(a : Auteur)
+    + ajouter_numero(n : Numero)
+    + nb_numeros_par_annee(annee : int) : int
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Numero {
+    - numero : int
+    - annee : int
+    - revue : Revue
+    - articles : list[Article]
+    + numero : int <<property>>
+    + annee : int <<property>>
+    + revue : Revue <<property>>
+    + ajouter_article(a : Article)
+    + get_auteurs() : list[Auteur]
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Article {
+    - titre : str
+    - contenu : str
+    - auteurs : list[Auteur]
+    - numeros : list[Numero]
+    + titre : str <<property>>
+    + contenu : str <<property>>
+    + ajouter_auteur(a : Auteur)
+    + nb_revues_differentes() : int
+    + __str__() : str
+    + __repr__() : str
+}
+
+class SystemeRevues {
+    - revues : list[Revue]
+    - articles : list[Article]
+    + ajouter_revue(r : Revue)
+    + ajouter_article(a : Article)
+    + articles_dans_plusieurs_revues() : list[Article]
+    + auteurs_du_numero(r, num, annee) : list[Auteur]
+    + nb_numeros_revue_annee(r, annee) : int
+    + __str__() : str
+}
+
+Revue "1" --> "1" Auteur : dirigée par (rédacteur en chef)
+Revue "1" --> "1..*" Auteur : emploie
+Auteur "N" --> "1" Revue : employé par
+Revue "1" *-- "0..*" Numero : publie
+Numero "0..*" --> "0..*" Article : contient
+Article "0..*" --> "1..*" Auteur : écrit par
+SystemeRevues "1" o-- "0..*" Revue : gère
+SystemeRevues "1" o-- "0..*" Article : référence
+
+note on link : Un article ne peut pas\naparaître dans 2 numéros\nd'une même revue
+
+@enduml

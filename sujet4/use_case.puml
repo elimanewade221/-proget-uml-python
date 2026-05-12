@@ -1,0 +1,37 @@
+@startuml Cas_utilisation_Sujet4
+title Sujet 4 — Cas d'utilisation : Organisme de sécurité sociale
+
+left to right direction
+skinparam actorStyle awesome
+skinparam backgroundColor #FAFAFA
+
+actor "Organisme\nSécu Sociale" as OSS
+actor "Médecin" as MED
+actor "Assuré" as ASS
+
+rectangle "Application Sécurité Sociale" {
+    usecase "Inscrire un assuré" as UC1
+    usecase "Enregistrer un médecin\ntraitant" as UC2
+    usecase "Effectuer un remboursement" as UC3
+    usecase "Enregistrer une\nfeuille de maladie" as UC4
+    usecase "Consulter un patient" as UC5
+    usecase "Prescrire des médicaments" as UC6
+    usecase "Prescrire une consultation\nchez un spécialiste" as UC7
+    usecase "Enregistrer une\nfeuille de maladie" as UC8
+
+    UC3 ..> UC4 : <<include>>
+    UC5 ..> UC6 : <<extend>>
+    UC5 ..> UC7 : <<extend>>
+}
+
+OSS --> UC1
+OSS --> UC2
+OSS --> UC3
+MED --> UC4
+MED --> UC5
+MED --> UC6
+MED --> UC7
+MED --> UC8
+ASS --> UC5 : consulte
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml Cas_utilisation_Sujet2
+title Sujet 2 — Cas d'utilisation : Auto-école
+
+left to right direction
+skinparam actorStyle awesome
+skinparam backgroundColor #FAFAFA
+
+actor "Directeur" as DIR
+actor "Élève" as ELV
+
+rectangle "Système de gestion de l'auto-école" {
+    usecase "Inscrire un élève" as UC1
+    usecase "Ajouter un CD-ROM" as UC2
+    usecase "Composer une série\nde questions" as UC3
+    usecase "Organiser une séance\nde code" as UC4
+    usecase "Enregistrer le résultat\nd'une séance" as UC5
+    usecase "Vérifier l'éligibilité\nà l'examen" as UC6
+    usecase "Planifier un examen" as UC7
+    usecase "Inscrire un élève\nà l'examen" as UC8
+    usecase "Enregistrer le résultat\nde l'examen" as UC9
+    usecase "Consulter les élèves\néligibles" as UC10
+    usecase "Consulter les élèves\nrecalés" as UC11
+    usecase "Calculer la moyenne\nde fautes d'une série" as UC12
+    usecase "Assister à une séance" as UC13
+
+    UC8 ..> UC6 : <<include>>
+    UC6 ..> UC5 : <<include>>
+}
+
+DIR --> UC1
+DIR --> UC2
+DIR --> UC3
+DIR --> UC4
+DIR --> UC5
+DIR --> UC7
+DIR --> UC8
+DIR --> UC9
+DIR --> UC10
+DIR --> UC11
+DIR --> UC12
+ELV --> UC13
+
+@enduml

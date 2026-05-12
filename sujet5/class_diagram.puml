@@ -1,0 +1,118 @@
+@startuml Diagramme_de_classes_Sujet5
+title Sujet 5 — Gestion des Masters
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FAFAFA
+skinparam class {
+    BackgroundColor #EDE7F6
+    BorderColor #673AB7
+    HeaderBackgroundColor #673AB7
+    HeaderFontColor white
+}
+
+class Enseignant {
+    - numen : str
+    - nom : str
+    - prenom : str
+    + numen : str <<property>>
+    + nom : str <<property>>
+    + prenom : str <<property>>
+    + __str__() : str
+    + __repr__() : str
+    + __eq__(other) : bool
+    + __hash__() : int
+}
+
+class Professeur {
+    - titre_hdr : str
+    - laboratoire : Laboratoire [0..1]
+    + titre_hdr : str <<property>>
+    + laboratoire : Laboratoire <<property>>
+    + __repr__() : str
+}
+
+class MaitreDeConferences {
+    - titre_these : str
+    + titre_these : str <<property>>
+    + __repr__() : str
+}
+
+class Laboratoire {
+    - nom : str
+    - directeur : Professeur
+    + nom : str <<property>>
+    + directeur : Professeur <<property>>
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Cours {
+    - intitule : str
+    + intitule : str <<property>>
+    + __str__() : str
+    + __repr__() : str
+    + __eq__(other) : bool
+    + __hash__() : int
+}
+
+class InscriptionCours {
+    - cours : Cours
+    - master : Master
+    - obligatoire : bool
+    + cours : Cours <<property>>
+    + master : Master <<property>>
+    + obligatoire : bool <<property>>
+    + __str__() : str
+    + __repr__() : str
+}
+
+class Master {
+    - nom : str
+    - directeur : Enseignant
+    - inscriptions : list[InscriptionCours]
+    + nom : str <<property>>
+    + directeur : Enseignant <<property>>
+    + cours_obligatoires : list[Cours] <<property>>
+    + cours_optionnels : list[Cours] <<property>>
+    + ajouter_cours_obligatoire(c : Cours)
+    + ajouter_cours_optionnel(c : Cours)
+    + est_cours_obligatoire(c : Cours) : bool
+    + __str__() : str
+    + __repr__() : str
+}
+
+class SystemeMasters {
+    - enseignants : list[Enseignant]
+    - masters : list[Master]
+    - cours : list[Cours]
+    - labos : list[Laboratoire]
+    + ajouter_enseignant(e : Enseignant)
+    + ajouter_master(m : Master)
+    + ajouter_cours(c : Cours)
+    + cours_dans_plusieurs_masters(c : Cours) : list[Master]
+    + masters_par_directeur(e : Enseignant) : list[Master]
+    + afficher_programme_master(m : Master)
+    + __str__() : str
+}
+
+Enseignant <|-- Professeur
+Enseignant <|-- MaitreDeConferences
+
+Professeur "1" --> "0..1" Laboratoire : dirige
+Laboratoire "1" --> "1" Professeur : directeur
+
+Master "1..N" --> "1" Enseignant : dirigé par
+Master "1" *-- "0..*" InscriptionCours : contient
+InscriptionCours "0..*" --> "1" Cours : réfère à
+
+note bottom of InscriptionCours
+  obligatoire = True → cours obligatoire
+  obligatoire = False → cours optionnel
+end note
+
+SystemeMasters o-- "0..*" Master
+SystemeMasters o-- "0..*" Enseignant
+SystemeMasters o-- "0..*" Cours
+SystemeMasters o-- "0..*" Laboratoire
+
+@enduml

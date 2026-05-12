@@ -1,0 +1,52 @@
+@startuml Sequence_Sujet4_Consultation
+title Sujet 4 — Séquence 1 : Consultation et prescription spécialiste
+
+actor Patient as P
+actor "Généraliste" as G
+participant ":Consultation" as C
+participant ":PrescriptionSpécialiste" as PS
+participant ":FeuilleMaladie" as FM
+
+P -> G : consulte(patient, date)
+activate G
+G -> C ** : new Consultation(date, patient, generaliste)
+G --> P : consultation créée
+deactivate G
+
+G -> G : prescrire_consultation_specialiste(consultation, specialiste)
+activate G
+G -> PS ** : new PrescriptionSpecialiste(consultation, specialiste)
+PS -> C : ajouter_prescription_specialiste(this)
+G --> P : prescription émise
+deactivate G
+
+G -> FM ** : enregistrer_feuille_maladie(patient, date)
+G --> P : feuille de maladie
+@enduml
+
+@startuml Sequence_Sujet4_Remboursement
+title Sujet 4 — Séquence 2 : Remboursement par l'organisme
+
+actor "Organisme" as OSS
+participant ":FeuilleMaladie" as FM
+participant ":Remboursement" as R
+participant ":Assure" as A
+
+OSS -> FM : enregistrer_feuille(feuille)
+activate FM
+FM --> OSS : ok
+deactivate FM
+
+OSS -> OSS : effectuer_remboursement(feuille, montant=23.0, date)
+activate OSS
+OSS -> R ** : new Remboursement(feuille, 23.0, date)
+R -> FM : ajouter_remboursement(this)
+activate FM
+FM --> R : ok
+deactivate FM
+OSS --> OSS : remboursement
+deactivate OSS
+
+note right OSS : Le remboursement est\nassocié à la feuille\nde maladie du patient
+
+@enduml
